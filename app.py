@@ -429,12 +429,9 @@ elif page == "AI Credit Analysis":
 
                 st.success("AI analysis generated successfully!")
 
-            except Exception:
-
-                st.error(
-                    "AI analysis could not be generated. "
-                    "Check your API configuration, model "
-                    "availability, or usage limits."
+                     except Exception as error:
+                st.error(f"Error type: {type(error).__name__}")
+                st.error(f"Status code: {getattr(error, 'code', 'Unknown')}")
                 )
 
         if "ai_analysis" in st.session_state:
